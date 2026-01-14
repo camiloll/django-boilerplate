@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+  <h1>Projects</h1>
+  <p><a href="{% url 'projects:create' %}">+ New project</a></p>
+
+  {# CHALLENGE (Projects): Add per-project actions here. #}#}
+
+  {% if projects %}
+    <ul>
+      {% for p in projects %}
+        <li>
+          {{ p.name }} ({{ p.tasks.count }} tasks)
+          {# CHALLENGE: show archive/delete buttons next to each project #}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No projects yet.</p>
+  {% endif %}
+{% endblock %}

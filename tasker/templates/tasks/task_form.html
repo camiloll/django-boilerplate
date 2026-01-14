@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}New task{% endblock %}
+{% block content %}
+  <h1>New task</h1>
+
+  <p>
+    Tip: create a <a href="{% url 'projects:create' %}">project</a> first if you want to assign this task.
+  </p>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Create</button>
+  </form>
+{% endblock %}

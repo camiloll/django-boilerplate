@@ -1,0 +1,20 @@
+[project]
+name = "django-boilerplate"
+version = "0.1.0"
+description = "A simple task/project management application"
+authors = [
+    { name = "Camilo Londoño López", email = "9260905+camiloll@users.noreply.github.com" }
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "dotenv>=0.9.9",
+    "Django>=6.0",
+    "gunicorn>=23.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.12.0",
+    "isort>=7.0.0",
+]

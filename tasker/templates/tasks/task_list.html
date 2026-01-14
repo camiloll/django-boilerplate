@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}My tasks{% endblock %}
+{% block content %}
+  <h1>My tasks</h1>
+  <p><a href="{% url 'tasks:create' %}">+ New task</a></p>
+
+  {# CHALLENGE (README §9.2 - New routes and actions): #}
+  {# Add bulk-action buttons/forms here #}
+
+  {% if tasks %}
+    <ul>
+      {% for task in tasks %}
+        <li>
+          {% if task.completed %}✅{% else %}⬜{% endif %}
+          {{ task.title }}
+          {% if task.project %}<em>({{ task.project.name }})</em>{% endif %}
+
+          {% if not task.completed %}
+            <form action="{% url 'tasks:complete' task.pk %}" method="post" style="display:inline;">
+              {% csrf_token %}
+              <button type="submit">Mark done</button>
+            </form>
+          {% else %}
+            {# TODO (Tasks): Add a "delete" action/button. #}
+            {# TODO (Tasks): Add an "uncomplete" action/button for completed tasks. #}
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No tasks yet.</p>
+  {% endif %}
+{% endblock %}
